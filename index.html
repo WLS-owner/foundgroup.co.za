@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Found Group — Home Services in Roodepoort & Randburg</title>
+  <title>Found Group — Home Services & Equipment Hire in Roodepoort & Randburg</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
@@ -31,6 +31,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* NAV */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -57,7 +58,7 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 36px;
+      gap: 32px;
       align-items: center;
     }
 
@@ -77,37 +78,36 @@
       padding: 10px 20px;
       border-radius: 4px;
       font-weight: 500 !important;
-      transition: background 0.15s !important;
     }
 
     .nav-cta:hover { background: var(--green-light) !important; }
 
+    /* HERO — THREE PATHS */
     .hero {
-      padding-top: 120px;
+      padding-top: 81px;
       min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 0;
+      display: flex;
+      flex-direction: column;
     }
 
-    .hero-left {
-      padding: 80px 48px 80px 48px;
-      border-right: 1px solid var(--rule);
+    .hero-top {
+      padding: 72px 48px 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
     }
 
     .hero-eyebrow {
-      font-family: 'DM Sans', sans-serif;
       font-size: 13px;
       font-weight: 500;
       color: var(--green);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
     }
 
-    .hero-eyebrow::before {
+    .hero-eyebrow::before, .hero-eyebrow::after {
       content: '';
       display: block;
       width: 24px;
@@ -117,12 +117,12 @@
 
     h1 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(44px, 5vw, 72px);
+      font-size: clamp(40px, 5vw, 68px);
       font-weight: 800;
       line-height: 1.0;
       letter-spacing: -0.03em;
       color: var(--ink);
-      margin-bottom: 28px;
+      margin-bottom: 16px;
     }
 
     h1 em {
@@ -130,83 +130,69 @@
       color: var(--green);
     }
 
-    .hero-body {
+    .hero-sub {
       font-size: 17px;
       font-weight: 300;
       color: var(--mid);
-      line-height: 1.65;
-      max-width: 440px;
-      margin-bottom: 44px;
+      max-width: 520px;
+      margin: 0 auto;
     }
 
-    .btn-primary {
-      display: inline-block;
-      background: var(--green);
-      color: var(--paper);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      padding: 14px 28px;
-      border-radius: 4px;
-      text-decoration: none;
-      transition: background 0.15s;
-    }
-
-    .btn-primary:hover { background: var(--green-light); }
-
-    .btn-secondary {
-      display: inline-block;
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 400;
-      padding: 14px 28px;
-      text-decoration: none;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      margin-left: 12px;
-      transition: border-color 0.15s;
-    }
-
-    .btn-secondary:hover { border-color: var(--mid); }
-
-    .hero-right {
-      padding: 80px 48px;
+    .paths {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 1px;
       background: var(--rule);
-      align-self: stretch;
+      flex: 1;
     }
 
-    .service-tile {
+    .path {
       background: var(--paper);
-      padding: 36px 32px;
+      padding: 56px 48px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      cursor: pointer;
       transition: background 0.15s;
+      text-decoration: none;
+      color: inherit;
     }
 
-    .service-tile:hover { background: var(--accent); }
+    .path:hover { background: var(--accent); }
 
-    .service-icon { font-size: 28px; line-height: 1; }
+    .path-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
 
-    .service-name {
+    .path h2 {
       font-family: 'Syne', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 16px;
       color: var(--ink);
-      letter-spacing: -0.01em;
     }
 
-    .service-desc {
-      font-size: 13px;
+    .path p {
+      font-size: 14px;
       color: var(--mid);
       font-weight: 300;
-      line-height: 1.5;
+      line-height: 1.65;
+      flex: 1;
     }
 
+    .path-arrow {
+      margin-top: 36px;
+      font-size: 24px;
+      color: var(--green);
+    }
+
+    /* SECTIONS */
     .section {
       padding: 100px 48px;
       border-top: 1px solid var(--rule);
@@ -221,16 +207,56 @@
       margin-bottom: 48px;
     }
 
-    h2 {
+    h2.section-title {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(32px, 3vw, 48px);
+      font-size: clamp(28px, 3vw, 44px);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.1;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       color: var(--ink);
     }
 
+    .section-desc {
+      font-size: 16px;
+      color: var(--mid);
+      font-weight: 300;
+      max-width: 560px;
+      margin-bottom: 56px;
+      line-height: 1.65;
+    }
+
+    /* SERVICES GRID */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--rule);
+    }
+
+    .service-card {
+      background: var(--paper);
+      padding: 44px 40px;
+    }
+
+    .service-card-icon { font-size: 32px; margin-bottom: 16px; line-height: 1; }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* STEPS */
     .steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -252,86 +278,54 @@
 
     .step h3 {
       font-family: 'Syne', sans-serif;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       letter-spacing: -0.01em;
     }
 
     .step p { font-size: 14px; color: var(--mid); font-weight: 300; line-height: 1.6; }
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
-      background: var(--rule);
-      margin-top: 56px;
-    }
-
-    .service-card { background: var(--paper); padding: 44px 40px; }
-
-    .service-card-icon { font-size: 36px; margin-bottom: 20px; line-height: 1; }
-
-    .service-card h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 10px;
-    }
-
-    .service-card p {
-      font-size: 14px;
-      color: var(--mid);
-      line-height: 1.65;
-      font-weight: 300;
-      max-width: 360px;
-    }
-
-    .about-inner {
+    /* EQUIPMENT HIRE */
+    .hire-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-
-    .about-body { font-size: 16px; color: var(--mid); font-weight: 300; line-height: 1.75; }
-    .about-body p + p { margin-top: 20px; }
-
-    .stat-row {
-      display: flex;
-      flex-direction: column;
       gap: 1px;
       background: var(--rule);
-      border: 1px solid var(--rule);
     }
 
-    .stat { background: var(--paper); padding: 32px 36px; }
+    .hire-card { background: var(--paper); padding: 44px 40px; }
+    .hire-card-icon { font-size: 32px; margin-bottom: 16px; }
 
-    .stat-number {
+    .hire-card h3 {
       font-family: 'Syne', sans-serif;
-      font-size: 40px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -0.03em;
-      line-height: 1;
-      margin-bottom: 6px;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
     }
 
-    .stat-label { font-size: 13px; color: var(--mid); font-weight: 300; }
+    .hire-card p { font-size: 14px; color: var(--mid); line-height: 1.65; font-weight: 300; }
 
+    /* CTA BAND */
     .cta-band {
       background: var(--green);
-      padding: 80px 48px;
+      padding: 72px 48px;
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
       gap: 48px;
     }
 
-    .cta-band h2 { color: var(--paper); max-width: 520px; }
+    .cta-band h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(24px, 2.5vw, 36px);
+      font-weight: 700;
+      color: var(--paper);
+      letter-spacing: -0.02em;
+    }
 
-    .cta-band p { color: var(--accent); font-size: 16px; font-weight: 300; margin-top: 12px; }
+    .cta-band p { color: var(--accent); font-size: 15px; font-weight: 300; margin-top: 10px; }
 
     .btn-light {
       display: inline-block;
@@ -347,8 +341,156 @@
       transition: opacity 0.15s;
     }
 
-    .btn-light:hover { opacity: 0.9; }
+    .btn-light:hover { opacity: 0.88; }
 
+    /* FORMS */
+    .form-section {
+      padding: 100px 48px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .form-intro h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .form-intro p {
+      font-size: 15px;
+      color: var(--mid);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .form-intro p + p { margin-top: 14px; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    input, select, textarea {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 12px 14px;
+      transition: border-color 0.15s;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+    }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    .btn-submit {
+      background: var(--green);
+      color: var(--paper);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 28px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+      align-self: flex-start;
+    }
+
+    .btn-submit:hover { background: var(--green-light); }
+
+    .form-success {
+      display: none;
+      background: var(--accent);
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .form-error {
+      display: none;
+      background: #fde8e8;
+      border: 1px solid #e53e3e;
+      border-radius: 4px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: #c53030;
+    }
+
+    /* ABOUT */
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-body { font-size: 16px; color: var(--mid); font-weight: 300; line-height: 1.75; }
+    .about-body p + p { margin-top: 18px; }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .stat { background: var(--paper); padding: 28px 32px; }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label { font-size: 13px; color: var(--mid); font-weight: 300; }
+
+    /* CONTACT */
     .contact-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -364,7 +506,7 @@
       border: 1px solid var(--rule);
     }
 
-    .contact-item { background: var(--paper); padding: 28px 32px; }
+    .contact-item { background: var(--paper); padding: 24px 28px; }
 
     .contact-label {
       font-size: 11px;
@@ -372,12 +514,12 @@
       color: var(--green);
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .contact-value {
       font-family: 'Syne', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
       color: var(--ink);
       text-decoration: none;
@@ -385,12 +527,13 @@
 
     .contact-value:hover { color: var(--green); }
 
-    .contact-desc { font-size: 16px; color: var(--mid); font-weight: 300; line-height: 1.75; }
-    .contact-desc p + p { margin-top: 16px; }
+    .contact-desc { font-size: 15px; color: var(--mid); font-weight: 300; line-height: 1.75; }
+    .contact-desc p + p { margin-top: 14px; }
 
+    /* FOOTER */
     footer {
       border-top: 1px solid var(--rule);
-      padding: 32px 48px;
+      padding: 28px 48px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -407,19 +550,23 @@
     .footer-logo span { color: var(--green); }
     footer p { font-size: 13px; color: var(--mid); font-weight: 300; }
 
+    /* RESPONSIVE */
     @media (max-width: 900px) {
       nav { padding: 16px 24px; }
       nav ul { display: none; }
-      .hero { grid-template-columns: 1fr; min-height: auto; }
-      .hero-left { padding: 60px 24px 48px; border-right: none; border-bottom: 1px solid var(--rule); }
-      .hero-right { padding: 0; }
-      .section { padding: 72px 24px; }
+      .hero-top { padding: 48px 24px 36px; }
+      .paths { grid-template-columns: 1fr; }
+      .path { padding: 40px 24px; }
+      .section, .form-section { padding: 72px 24px; }
       .steps { grid-template-columns: 1fr; }
       .services-grid { grid-template-columns: 1fr; }
+      .hire-grid { grid-template-columns: 1fr; }
       .about-inner { grid-template-columns: 1fr; gap: 40px; }
       .contact-inner { grid-template-columns: 1fr; gap: 40px; }
-      .cta-band { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 12px; text-align: center; }
+      .cta-band { grid-template-columns: 1fr; padding: 48px 24px; }
+      .form-grid { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
     }
 
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -432,138 +579,344 @@
     <a href="#" class="nav-logo">Found<span>Group</span></a>
     <ul>
       <li><a href="#services">Services</a></li>
-      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#hire">Equipment hire</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="https://tally.so/r/VLdlKN" class="nav-cta" target="_blank" rel="noopener">Get a quote</a></li>
+      <li><a href="#homeowner-form" class="nav-cta">Get a quote</a></li>
     </ul>
   </nav>
 
-  <section class="hero">
-    <div class="hero-left">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
       <div class="hero-eyebrow">Roodepoort & Randburg</div>
-      <h1>Home services,<br><em>done right.</em></h1>
-      <p class="hero-body">Found Group connects homeowners in Roodepoort and Randburg with vetted local contractors for solar, roofing, pools, and plumbing. Submit a lead, we find the right person for the job.</p>
-      <a href="https://tally.so/r/VLdlKN" class="btn-primary" target="_blank" rel="noopener">Submit a request</a>
-      <a href="#how-it-works" class="btn-secondary">How it works</a>
+      <h1>Found<em>Group</em></h1>
+      <p class="hero-sub">Home services, equipment hire, and contractor partnerships — all in one place.</p>
     </div>
-    <div class="hero-right">
-      <div class="service-tile">
-        <div class="service-icon">☀️</div>
-        <div class="service-name">Solar</div>
-        <div class="service-desc">Installations, panels & inverters</div>
-      </div>
-      <div class="service-tile">
-        <div class="service-icon">🏊</div>
-        <div class="service-name">Swimming Pool</div>
-        <div class="service-desc">New builds, repairs & maintenance</div>
-      </div>
-      <div class="service-tile">
-        <div class="service-icon">🏠</div>
-        <div class="service-name">Roofing</div>
-        <div class="service-desc">Repairs, replacements & waterproofing</div>
-      </div>
-      <div class="service-tile">
-        <div class="service-icon">🔧</div>
-        <div class="service-name">Plumbing</div>
-        <div class="service-desc">Leaks, installations & emergencies</div>
-      </div>
+    <div class="paths">
+      <a href="#homeowner-form" class="path">
+        <div class="path-tag">Homeowners</div>
+        <h2>I need a home service</h2>
+        <p>Solar, roofing, swimming pool, or plumbing. Submit your details and we'll match you with a vetted local contractor.</p>
+        <div class="path-arrow">→</div>
+      </a>
+      <a href="#hire-form" class="path">
+        <div class="path-tag">Businesses & individuals</div>
+        <h2>I need equipment hire</h2>
+        <p>Portable toilets for construction sites, events, and developments. Tell us what you need and we'll sort it out.</p>
+        <div class="path-arrow">→</div>
+      </a>
+      <a href="#contractor-form" class="path">
+        <div class="path-tag">Contractors & suppliers</div>
+        <h2>I want to receive leads</h2>
+        <p>Sign up as a contractor or supplier. We send you vetted leads in your service area — you pay a small fee to unlock each one.</p>
+        <div class="path-arrow">→</div>
+      </a>
     </div>
-  </section>
+  </div>
 
-  <section class="section" id="how-it-works">
-    <div class="section-label">Process</div>
-    <h2>Three steps to get the job done</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>Submit your request</h3>
-        <p>Tell us what you need — service type, location, and a brief description. Takes two minutes.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>We match you</h3>
-        <p>Found Group reviews your request and assigns a vetted contractor in your area. You'll hear back promptly.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>Job gets done</h3>
-        <p>Your contractor contacts you directly, confirms scope, and gets to work. No middleman headaches.</p>
-      </div>
-    </div>
-  </section>
-
+  <!-- HOME SERVICES -->
   <section class="section" id="services">
-    <div class="section-label">What we cover</div>
-    <h2>Services across Roodepoort & Randburg</h2>
+    <div class="section-label">Home services</div>
+    <h2 class="section-title">What we cover</h2>
+    <p class="section-desc">We work with vetted contractors across four categories in Roodepoort and Randburg.</p>
     <div class="services-grid">
       <div class="service-card">
         <div class="service-card-icon">☀️</div>
         <h3>Solar</h3>
-        <p>Panel installations, battery storage, inverter setups, and system maintenance. We work with certified solar contractors to get your home off the grid or reduce your Eskom bill.</p>
+        <p>Panel installations, battery storage, inverter setups, and system maintenance. Get your home off the grid or cut your Eskom bill.</p>
       </div>
       <div class="service-card">
         <div class="service-card-icon">🏊</div>
         <h3>Swimming Pool</h3>
-        <p>New pool construction, resurfacing, pump repairs, and ongoing maintenance. Keep your pool clean, safe, and running through every season.</p>
+        <p>New pool construction, resurfacing, pump repairs, and ongoing maintenance. Keep your pool clean and running year-round.</p>
       </div>
       <div class="service-card">
         <div class="service-card-icon">🏠</div>
         <h3>Roofing</h3>
-        <p>Leak repairs, full roof replacements, IBR and tile work, and waterproofing. We cover residential properties throughout the west of Joburg.</p>
+        <p>Leak repairs, full roof replacements, IBR and tile work, and waterproofing across residential properties in the west of Joburg.</p>
       </div>
       <div class="service-card">
         <div class="service-card-icon">🔧</div>
         <h3>Plumbing</h3>
-        <p>Burst pipes, geyser replacements, drain blockages, bathroom and kitchen installations. Available for both urgent call-outs and planned work.</p>
+        <p>Burst pipes, geyser replacements, drain blockages, bathroom and kitchen installations. Urgent call-outs and planned work.</p>
       </div>
     </div>
   </section>
 
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Submit your request</h3>
+        <p>Fill in the form below — service type, location, and what you need. Takes two minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We match you</h3>
+        <p>Found Group reviews your request and assigns a vetted contractor in your area.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Job gets done</h3>
+        <p>Your contractor contacts you directly, confirms scope, and gets to work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOMEOWNER FORM -->
+  <section class="form-section" id="homeowner-form">
+    <div class="form-grid">
+      <div class="form-intro">
+        <div class="section-label">Request a service</div>
+        <h2>Get matched with a contractor</h2>
+        <p>Fill in your details and we'll find the right person for the job. No obligation, no spam.</p>
+        <p>We cover Roodepoort and Randburg. Response within 24 hours on business days.</p>
+      </div>
+      <div>
+        <form id="homeowner-form-el">
+          <div class="form-row">
+            <div class="field">
+              <label for="hw-name">Full name</label>
+              <input type="text" id="hw-name" name="name" required placeholder="Your full name">
+            </div>
+            <div class="field">
+              <label for="hw-phone">Contact number</label>
+              <input type="tel" id="hw-phone" name="phone" required placeholder="082 000 0000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="hw-suburb">Suburb</label>
+            <input type="text" id="hw-suburb" name="suburb" required placeholder="e.g. Wilropark, Northgate">
+          </div>
+          <div class="field">
+            <label for="hw-service">Service needed</label>
+            <select id="hw-service" name="service" required>
+              <option value="" disabled selected>Select a service</option>
+              <option>Solar</option>
+              <option>Swimming Pool</option>
+              <option>Roofing</option>
+              <option>Plumbing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hw-issue">Describe what you need</label>
+            <textarea id="hw-issue" name="issue" required placeholder="Brief description of the work needed"></textarea>
+          </div>
+          <div class="field">
+            <label for="hw-urgency">How urgent is this?</label>
+            <select id="hw-urgency" name="urgency" required>
+              <option value="" disabled selected>Select urgency</option>
+              <option>Emergency — same day</option>
+              <option>Within a few days</option>
+              <option>Within a week</option>
+              <option>Within a month</option>
+              <option>Just getting quotes</option>
+            </select>
+          </div>
+          <div class="form-success" id="hw-success">Request submitted. We'll be in touch within 24 hours.</div>
+          <div class="form-error" id="hw-error">Something went wrong. Please try again or call us on 082 355 1659.</div>
+          <button type="submit" class="btn-submit">Submit request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPMENT HIRE -->
+  <section class="section" id="hire">
+    <div class="section-label">Equipment hire</div>
+    <h2 class="section-title">Portable toilet hire</h2>
+    <p class="section-desc">Chemical and portable toilets for construction sites, events, and developments in Roodepoort and Randburg.</p>
+    <div class="hire-grid">
+      <div class="hire-card">
+        <div class="hire-card-icon">🚽</div>
+        <h3>Construction sites</h3>
+        <p>Compliant portable sanitation for your site. Available for short and long-term hire with delivery and servicing.</p>
+      </div>
+      <div class="hire-card">
+        <div class="hire-card-icon">🎪</div>
+        <h3>Events</h3>
+        <p>Clean, well-maintained units for outdoor events, functions, and gatherings. Flexible hire periods to match your event dates.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPMENT HIRE FORM -->
+  <section class="form-section" id="hire-form">
+    <div class="form-grid">
+      <div class="form-intro">
+        <div class="section-label">Hire request</div>
+        <h2>Request portable toilet hire</h2>
+        <p>Tell us what you need and we'll come back to you with availability and pricing.</p>
+        <p>We deliver and service within Roodepoort and Randburg.</p>
+      </div>
+      <div>
+        <form id="hire-form-el">
+          <div class="form-row">
+            <div class="field">
+              <label for="hire-name">Full name</label>
+              <input type="text" id="hire-name" name="name" required placeholder="Your full name">
+            </div>
+            <div class="field">
+              <label for="hire-whatsapp">WhatsApp number</label>
+              <input type="tel" id="hire-whatsapp" name="whatsapp" required placeholder="082 000 0000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="hire-email">Email address</label>
+            <input type="email" id="hire-email" name="email" required placeholder="you@email.com">
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="hire-units">Number of units</label>
+              <input type="number" id="hire-units" name="units" required placeholder="e.g. 2" min="1">
+            </div>
+            <div class="field">
+              <label for="hire-equipment">Equipment type</label>
+              <select id="hire-equipment" name="equipment" required>
+                <option value="" disabled selected>Select type</option>
+                <option>Portable toilet</option>
+                <option>Chemical toilet</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="hire-address">Delivery address</label>
+            <input type="text" id="hire-address" name="address" required placeholder="Site or delivery address">
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="hire-start">Start date</label>
+              <input type="date" id="hire-start" name="startDate" required>
+            </div>
+            <div class="field">
+              <label for="hire-end">End date</label>
+              <input type="date" id="hire-end" name="endDate" required>
+            </div>
+          </div>
+          <div class="form-success" id="hire-success">Request received. We'll contact you within 24 hours with pricing and availability.</div>
+          <div class="form-error" id="hire-error">Something went wrong. Please try again or call us on 082 355 1659.</div>
+          <button type="submit" class="btn-submit">Submit hire request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
   <div class="cta-band">
     <div>
-      <h2>Ready to get started?</h2>
-      <p>Submit your request and we'll match you with the right contractor.</p>
+      <h2>Are you a contractor or supplier?</h2>
+      <p>Sign up below to start receiving vetted leads in your service area.</p>
     </div>
-    <a href="https://tally.so/r/VLdlKN" class="btn-light" target="_blank" rel="noopener">Submit a request</a>
+    <a href="#contractor-form" class="btn-light">Sign up as a contractor</a>
   </div>
 
+  <!-- CONTRACTOR FORM -->
+  <section class="form-section" id="contractor-form">
+    <div class="form-grid">
+      <div class="form-intro">
+        <div class="section-label">For contractors</div>
+        <h2>Start receiving leads</h2>
+        <p>Found Group sends you homeowner leads in your service area. When we match a lead to you, you receive a payment link to unlock the homeowner's contact details.</p>
+        <p>No monthly fees. You only pay when you choose to accept a lead.</p>
+      </div>
+      <div>
+        <form id="contractor-form-el">
+          <div class="form-row">
+            <div class="field">
+              <label for="ct-business">Business name</label>
+              <input type="text" id="ct-business" name="businessName" required placeholder="Your business name">
+            </div>
+            <div class="field">
+              <label for="ct-contact">Contact person</label>
+              <input type="text" id="ct-contact" name="contactPerson" required placeholder="Full name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="ct-email">Email address</label>
+              <input type="email" id="ct-email" name="email" required placeholder="you@business.com">
+            </div>
+            <div class="field">
+              <label for="ct-whatsapp">WhatsApp number</label>
+              <input type="tel" id="ct-whatsapp" name="whatsapp" required placeholder="082 000 0000">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="ct-service">Service type</label>
+              <select id="ct-service" name="service" required>
+                <option value="" disabled selected>Select service</option>
+                <option>Solar</option>
+                <option>Swimming Pool</option>
+                <option>Roofing</option>
+                <option>Plumbing</option>
+                <option>Portable Toilet Hire</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ct-area">Area</label>
+              <select id="ct-area" name="area" required>
+                <option value="" disabled selected>Select area</option>
+                <option>Roodepoort</option>
+                <option>Randburg</option>
+                <option>Both</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-success" id="ct-success">Application received. We'll be in touch within 48 hours.</div>
+          <div class="form-error" id="ct-error">Something went wrong. Please try again or email us at admin@foundgroup.co.za.</div>
+          <button type="submit" class="btn-submit">Submit application</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
   <section class="section" id="about">
     <div class="section-label">About</div>
     <div class="about-inner">
       <div>
-        <h2>Local. Vetted. Accountable.</h2>
+        <h2 class="section-title">Local. Vetted. Accountable.</h2>
         <div class="about-body">
-          <p>Found Group is a home services business based in Roodepoort, Gauteng. We work with contractors across solar, swimming pools, roofing, and plumbing to give homeowners in the west of Joburg a reliable way to get quality work done.</p>
-          <p>Our model is straightforward: homeowners submit a request, we review it and assign the right person, and the contractor handles the rest. No call centres, no runaround, no inflated quotes from strangers.</p>
-          <p>We focus on Roodepoort and Randburg because that's where we're from. We know the area, the contractors, and what good work looks like here.</p>
+          <p>Found Group is a home services and equipment hire business based in Roodepoort, Gauteng. We connect homeowners with vetted local contractors and supply portable sanitation equipment across the west of Joburg.</p>
+          <p>Homeowners submit a request, we review it and assign the right person, and the contractor handles the rest. No call centres, no runaround.</p>
+          <p>We focus on Roodepoort and Randburg because that's where we're from.</p>
         </div>
       </div>
       <div class="stat-row">
         <div class="stat">
           <div class="stat-number">4</div>
-          <div class="stat-label">Service categories covered</div>
+          <div class="stat-label">Home service categories</div>
         </div>
         <div class="stat">
           <div class="stat-number">2</div>
-          <div class="stat-label">Areas served — Roodepoort & Randburg</div>
+          <div class="stat-label">Areas — Roodepoort & Randburg</div>
         </div>
         <div class="stat">
           <div class="stat-number">R0</div>
           <div class="stat-label">Cost to submit a request</div>
         </div>
+        <div class="stat">
+          <div class="stat-number">24h</div>
+          <div class="stat-label">Response time on business days</div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- CONTACT -->
   <section class="section" id="contact">
     <div class="section-label">Contact</div>
     <div class="contact-inner">
       <div>
-        <h2>Get in touch</h2>
+        <h2 class="section-title">Get in touch</h2>
         <div class="contact-desc">
           <p>Have a question before submitting? Reach us on email or phone. We're based in Roodepoort and respond during business hours.</p>
-          <p>For the fastest response, use the request form — it gives us everything we need to match you straight away.</p>
+          <p>For the fastest response, use the relevant form above.</p>
         </div>
       </div>
       <div class="contact-info">
@@ -587,6 +940,128 @@
     <div class="footer-logo">Found<span>Group</span></div>
     <p>© 2024 The Found Group (Pty) Ltd · Reg: 2024/746169/07</p>
   </footer>
+
+  <script>
+    // Homeowner form → n8n webhook
+    document.getElementById('homeowner-form-el').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.btn-submit');
+      btn.textContent = 'Submitting...';
+      btn.disabled = true;
+
+      const data = {
+        data: {
+          fields: [
+            { label: 'What is your full name?', type: 'INPUT_TEXT', value: this.name.value },
+            { label: 'What is your contact number?', type: 'INPUT_TEXT', value: this.phone.value },
+            { label: 'Which suburb are you in?', type: 'INPUT_TEXT', value: this.suburb.value },
+            { label: 'What service are you looking for?', type: 'MULTIPLE_CHOICE', value: ['opt1'], options: [{ id: 'opt1', text: this.service.value }] },
+            { label: 'Briefly describe what you need help with', type: 'INPUT_TEXT', value: this.issue.value },
+            { label: 'How urgent is this?', type: 'MULTIPLE_CHOICE', value: ['opt2'], options: [{ id: 'opt2', text: this.urgency.value }] }
+          ]
+        }
+      };
+
+      try {
+        const res = await fetch('https://n8n-production-2b2a5.up.railway.app/webhook/473c1955-7329-484b-8791-8c4723759ab3', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          document.getElementById('hw-success').style.display = 'block';
+          document.getElementById('hw-error').style.display = 'none';
+          this.reset();
+        } else {
+          throw new Error('Failed');
+        }
+      } catch {
+        document.getElementById('hw-error').style.display = 'block';
+        document.getElementById('hw-success').style.display = 'none';
+      }
+
+      btn.textContent = 'Submit request';
+      btn.disabled = false;
+    });
+
+    // Equipment hire form → n8n webhook
+    document.getElementById('hire-form-el').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.btn-submit');
+      btn.textContent = 'Submitting...';
+      btn.disabled = true;
+
+      const data = {
+        name: this.name.value,
+        whatsapp: this.whatsapp.value,
+        email: this.email.value,
+        units: this.units.value,
+        equipment: this.equipment.value,
+        address: this.address.value,
+        startDate: this.startDate.value,
+        endDate: this.endDate.value
+      };
+
+      try {
+        const res = await fetch('https://n8n-production-2b2a5.up.railway.app/webhook/d56c435f-21e7-4173-a046-d35eb29952df', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          document.getElementById('hire-success').style.display = 'block';
+          document.getElementById('hire-error').style.display = 'none';
+          this.reset();
+        } else {
+          throw new Error('Failed');
+        }
+      } catch {
+        document.getElementById('hire-error').style.display = 'block';
+        document.getElementById('hire-success').style.display = 'none';
+      }
+
+      btn.textContent = 'Submit hire request';
+      btn.disabled = false;
+    });
+
+    // Contractor form → n8n webhook
+    document.getElementById('contractor-form-el').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.btn-submit');
+      btn.textContent = 'Submitting...';
+      btn.disabled = true;
+
+      const data = {
+        businessName: this.businessName.value,
+        contactPerson: this.contactPerson.value,
+        email: this.email.value,
+        whatsapp: this.whatsapp.value,
+        service: this.service.value,
+        area: this.area.value
+      };
+
+      try {
+        const res = await fetch('https://n8n-production-2b2a5.up.railway.app/webhook/290d63db-414e-47b3-a093-ed2040de4353', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          document.getElementById('ct-success').style.display = 'block';
+          document.getElementById('ct-error').style.display = 'none';
+          this.reset();
+        } else {
+          throw new Error('Failed');
+        }
+      } catch {
+        document.getElementById('ct-error').style.display = 'block';
+        document.getElementById('ct-success').style.display = 'none';
+      }
+
+      btn.textContent = 'Submit application';
+      btn.disabled = false;
+    });
+  </script>
 
 </body>
 </html>
