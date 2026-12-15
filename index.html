@@ -19,7 +19,7 @@
       --orange: #FE7E04;
       --paper: #FAFAF7;
       --white: #FFFFFF;
-      --mid: #56637A;
+      --mid: #3A475C;
       --line: #E2E6EC;
       --tint: #EEF3F9;
     }
@@ -137,6 +137,7 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(1,88,164,0.12); }
     textarea { resize: vertical; min-height: 110px; }
+    ::placeholder { color: #6A768A; opacity: 1; }
     .hint { font-size: 13px; color: var(--mid); }
     .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--mid); }
     .consent input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; }
@@ -154,7 +155,7 @@
 
     /* CONTRACTORS */
     .pros { background: var(--ink); color: var(--white); border-bottom: none; }
-    .pros .section-head p, .pros .form-intro p { color: #C3CEDD; }
+    .pros .section-head p, .pros .form-intro p { color: #E1E7EF; }
     .pros .card { background: var(--white); color: var(--ink); }
     .price-list { list-style: none; margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); }
     .price-list li {
@@ -162,7 +163,7 @@
       padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 15px;
     }
     .price-list span:last-child { color: var(--white); font-weight: 600; white-space: nowrap; }
-    .price-note { font-size: 14px; color: #C3CEDD; margin-top: 14px; }
+    .price-note { font-size: 14px; color: #E1E7EF; margin-top: 14px; }
     .pros .btn-primary { background: var(--orange); }
     .pros .btn-primary:hover { background: #E06E00; }
 
@@ -187,10 +188,27 @@
       nav ul li:not(:last-child) { display: none; }
       .hero { padding: 56px 0 48px; }
       .hero-grid, .form-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
-      .services { grid-template-columns: 1fr; }
       .row { grid-template-columns: 1fr; }
       section { padding: 64px 0; }
       .card, .promise { padding: 22px; }
+      .nav-logo img { height: 40px; }
+      .nav-cta { padding: 9px 14px; font-size: 14px; }
+      h1 { font-size: 32px; }
+      .hero p.lead { font-size: 16px; }
+      .hero-actions .btn { width: 100%; text-align: center; }
+      section { padding: 48px 0; }
+      .section-head { margin-bottom: 28px; }
+      .services { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .service { padding: 16px; }
+      .service h3 { font-size: 16px; margin-bottom: 4px; }
+      .service p { font-size: 13px; }
+      .service a { margin-top: 10px; font-size: 14px; }
+      .price-list li { font-size: 14px; }
+      .btn-primary[type=submit] { width: 100%; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 360px) {
+      .services { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -326,7 +344,7 @@
           </div>
           <div class="field">
             <label for="hw-issue">What needs doing?</label>
-            <textarea id="hw-issue" name="issue" required placeholder="For example: 2,500 litre tank with a pump, connected to the house"></textarea>
+            <textarea id="hw-issue" name="issue" required placeholder="For example: tank installation, roof leak, burst geyser, etc."></textarea>
           </div>
           <div class="field">
             <label for="hw-urgency">When do you need it?</label>
@@ -523,12 +541,30 @@
     const plumbSel = document.getElementById('hw-plumb-type');
     const urgencySel = document.getElementById('hw-urgency');
 
+    const issueBox = document.getElementById('hw-issue');
+    const EXAMPLES = {
+      'default': 'tank installation, roof leak, burst geyser',
+      'Water backup': '2,500 litre tank, booster pump, borehole',
+      'Security': 'electric fence repair, 4 CCTV cameras, gate motor',
+      'Roofing': 'leak above the lounge, gutter repair, waterproofing',
+      'Pool': 'green pool, pump not working, leaking pool',
+      'Plumbing:General': 'leaking tap, blocked drain, running toilet',
+      'Plumbing:Emergency': 'burst pipe, burst geyser, no water',
+      'Plumbing:Geyser replacement': '150 litre electric geyser, leaking geyser, geyser with COC'
+    };
+    function setExample() {
+      let key = serviceSel.value || 'default';
+      if (key === 'Plumbing') key = 'Plumbing:' + plumbSel.value;
+      issueBox.placeholder = 'For example: ' + (EXAMPLES[key] || EXAMPLES['default']) + ', etc.';
+    }
     function togglePlumb() {
       plumbField.classList.toggle('hidden', serviceSel.value !== 'Plumbing');
+      setExample();
     }
     serviceSel.addEventListener('change', togglePlumb);
     plumbSel.addEventListener('change', () => {
       if (plumbSel.value === 'Emergency') urgencySel.value = 'Emergency, same day';
+      setExample();
     });
 
     // Prefill from links like ?service=water-backup&suburb=Florida
@@ -540,6 +576,7 @@
       const job = (q.get('job') || '').toLowerCase();
       if (job === 'emergency') { plumbSel.value = 'Emergency'; urgencySel.value = 'Emergency, same day'; }
       if (job === 'geyser') plumbSel.value = 'Geyser replacement';
+      setExample();
       if (q.get('suburb')) document.getElementById('hw-suburb').value = q.get('suburb');
     })();
 
