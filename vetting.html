@@ -95,8 +95,8 @@
         </div>
         <div class="field">
           <label for="v-regdoc">Upload your company registration certificate or your ID</label>
-          <input id="v-regdoc" name="registrationDoc" type="file" accept="image/*,application/pdf" required>
-          <span class="hint">A clear photo or PDF.</span>
+          <input id="v-regdoc" name="registrationDoc" type="file" accept="image/*,application/pdf">
+          <span class="hint">A clear photo or PDF. Without it, your application is checked by our team before approval.</span>
         </div>
 
         <div id="trade-block" class="hidden">
@@ -233,7 +233,7 @@
       const fd = new FormData();
       ['businessName','email','service','yearsTrading','registration','hasTradeRegistration','googleName','avgJobValue','jobsCompleted','phone','whatsapp','writtenQuotes','guarantee','responseTime','teamSize','insurance']
         .forEach(k => fd.append(k, f[k].value.trim()));
-      fd.append('registrationDoc', await shrink(f.registrationDoc.files[0]));
+      if (f.registrationDoc.files[0]) fd.append('registrationDoc', await shrink(f.registrationDoc.files[0]));
       if (f.tradeDoc.files[0]) fd.append('tradeDoc', await shrink(f.tradeDoc.files[0]));
       fd.append('applicationId', q.get('id') || '');
 
