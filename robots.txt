@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /vetting.html
+Disallow: /payment-success.html
+Disallow: /payment-cancelled.html
+Disallow: /payment-failed.html
+Disallow: /lead-unavailable.html
+Sitemap: https://www.foundrepairs.co.za/sitemap.xml
